@@ -74,6 +74,11 @@ h1 {
   color: #fff;
 }
 
+/* home page link row: centered, unlike the other pages */
+.lang-switch.home-nav {
+  justify-content: center;
+}
+
 /* "Tools" dropdown in the home page link row */
 .lang-switch .tools {
   position: relative;
