@@ -21,12 +21,16 @@
       <a href="https://tcm.shuiming.cc/journal/2026-07-20-如何解卦" target="_blank" rel="noopener">{{ t.guide_link_label }}</a>
       <a href="https://tcm.shuiming.cc/journal" target="_blank" rel="noopener">{{ t.journal_link_label }}</a>
       <a href="https://tcm.shuiming.cc" target="_blank" rel="noopener">{{ t.classics_link_label }}</a>
-      <a href="{{ url_for('balance_plate_page') }}">{{ t.balance_plate_link_label }}</a>
-      <a href="{{ url_for('dca_page') }}?lang={{ lang }}">{{ t.dca_link_label }}</a>
-      <a href="https://tcm.shuiming.cc/journal?tag=DCA" target="_blank" rel="noopener">DCA</a>
-      <a href="{{ url_for('read_page') }}?lang={{ lang }}">{{ t.read_link_label }}</a>
-      <a href="{{ url_for('translate_page') }}?lang={{ lang }}">{{ t.translate_link_label }}</a>
-      <a href="{{ url_for('webp_page') }}?lang={{ lang }}">{{ t.webp_link_label }}</a>
+      <details class="tools">
+        <summary>{{ t.tools_label }} ▾</summary>
+        <div class="tools-menu">
+          <a href="{{ url_for('balance_plate_page') }}">{{ t.balance_plate_link_label }}</a>
+          <a href="{{ url_for('dca_page') }}?lang={{ lang }}">{{ t.dca_link_label }}</a>
+          <a href="{{ url_for('read_page') }}?lang={{ lang }}">{{ t.read_link_label }}</a>
+          <a href="{{ url_for('translate_page') }}?lang={{ lang }}">{{ t.translate_link_label }}</a>
+          <a href="{{ url_for('webp_page') }}?lang={{ lang }}">{{ t.webp_link_label }}</a>
+        </div>
+      </details>
       <a href="?lang={{ t.lang_switch_target }}">{{ t.lang_switch_label }}</a>
     </div>
     <h1>{{ t.heading }}</h1>

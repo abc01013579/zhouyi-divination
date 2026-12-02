@@ -74,6 +74,46 @@ h1 {
   color: #fff;
 }
 
+/* "Tools" dropdown in the home page link row */
+.lang-switch .tools {
+  position: relative;
+}
+
+.lang-switch .tools summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+}
+
+.lang-switch .tools summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch .tools[open] summary,
+.lang-switch .tools summary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.lang-switch .tools-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.3rem);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
 .hint {
   text-align: center;
   color: var(--muted);

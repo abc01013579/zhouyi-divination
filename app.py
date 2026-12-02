@@ -55,6 +55,7 @@ UI_STRINGS = {
         "read_link_label": "朗读",
         "translate_link_label": "翻译",
         "webp_link_label": "转 WebP",
+        "tools_label": "工具",
     },
     "en": {
         "html_lang": "en",
@@ -87,6 +88,7 @@ UI_STRINGS = {
         "read_link_label": "Read Aloud",
         "translate_link_label": "Translate",
         "webp_link_label": "WebP",
+        "tools_label": "Tools",
     },
 }
 
