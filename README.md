@@ -19,6 +19,7 @@ A small Flask web app for casting an *I Ching* (Book of Changes) hexagram using 
 - `app.py` — Flask routes; validates the six submitted yao values and renders the result.
 - `yijing_core.py` — Maps the six yin/yang lines to one of the 64 hexagrams and computes the changed hexagram from moving lines.
 - `cs001.py` — Hexagram and line-text data (names and classical text for all 64 hexagrams).
+- `hou.py` — 七十二候: computes the sun's longitude (Meeus ch. 25) to find the current pentad and the start of the next 72; served at `/hou`.
 - `templates/index.html` — Single-page form and result view for the hexagram caster.
 - `static/style.css` — Styling, including a print stylesheet for the result.
 - `render.yaml` — Render.com blueprint for one-click deployment.

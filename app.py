@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 
 from dca import calculate_dca
+from hou import year as hou_year
 from yijing_core import cast_reading
 
 app = Flask(__name__)
@@ -55,6 +56,7 @@ UI_STRINGS = {
         "read_link_label": "朗读",
         "translate_link_label": "翻译",
         "webp_link_label": "转 WebP",
+        "hou_link_label": "七十二候",
         "tools_label": "工具",
     },
     "en": {
@@ -88,6 +90,7 @@ UI_STRINGS = {
         "read_link_label": "Read Aloud",
         "translate_link_label": "Translate",
         "webp_link_label": "WebP",
+        "hou_link_label": "72 Pentads",
         "tools_label": "Tools",
     },
 }
@@ -264,6 +267,39 @@ WEBP_STRINGS = {
     },
 }
 
+HOU_STRINGS = {
+    "zh": {
+        "html_lang": "zh",
+        "title": "七十二候",
+        "heading": "七十二候",
+        "hint": "太阳每行黄经 5° 为一候，一年七十二候。时刻按本机时区显示。注文出《月令七十二候集解》。",
+        "now_label": "今",
+        "next_label": "次",
+        "starts": "始于",
+        "date_col": "日期",
+        "jie_col": "节气",
+        "hou_col": "候",
+        "lang_switch_label": "English",
+        "lang_switch_target": "en",
+        "index_link_label": "周易摇卦",
+    },
+    "en": {
+        "html_lang": "en",
+        "title": "72 Pentads",
+        "heading": "七十二候 · 72 Pentads",
+        "hint": "Every 5° the sun moves along the ecliptic is one pentad, 72 in a year. Times are shown in this device's time zone. Notes from 《月令七十二候集解》.",
+        "now_label": "Now",
+        "next_label": "Next",
+        "starts": "Starts",
+        "date_col": "Date",
+        "jie_col": "Term",
+        "hou_col": "Pentad",
+        "lang_switch_label": "中文",
+        "lang_switch_target": "zh",
+        "index_link_label": "Zhouyi Divination",
+    },
+}
+
 def resolve_lang(request):
     lang = request.values.get("lang", "zh")
     return lang if lang in UI_STRINGS else "zh"
@@ -346,6 +382,12 @@ def translate_page():
 def webp_page():
     lang = resolve_lang(request)
     return render_template("webp.html", lang=lang, t=WEBP_STRINGS[lang])
+
+
+@app.route("/hou")
+def hou_page():
+    lang = resolve_lang(request)
+    return render_template("hou.html", lang=lang, t=HOU_STRINGS[lang], rows=hou_year())
 
 
 if __name__ == "__main__":
